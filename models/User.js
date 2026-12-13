@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
-import sequelize from '../config/database.js';
+import connection from '../config/database.js';
 
-const User = sequelize.define('User', {
+const userSchema = {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -10,13 +10,18 @@ const User = sequelize.define('User', {
   username: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true
+    unique: {
+      args: true,
+      msg: 'Username already in use!'
+    }
   },
   email: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true,
-    validate: { isEmail: true }
+    unique: {
+      args: true,
+      msg: 'Email address already in use!'
+    }
   },
   password: {
     type: DataTypes.STRING,
@@ -26,6 +31,8 @@ const User = sequelize.define('User', {
     type: DataTypes.STRING,
     defaultValue: 'customer'
   }
-});
+};
+
+const User = connection.define('User', userSchema, { timestamps: true, freezeTableName: true });
 
 export default User;

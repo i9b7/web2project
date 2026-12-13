@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
-import sequelize from '../config/database.js';
+import connection from '../config/database.js';
 
-const Car = sequelize.define('Car', {
+const carSchema = {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -27,6 +27,8 @@ const Car = sequelize.define('Car', {
     type: DataTypes.BOOLEAN,
     defaultValue: true
   }
-});
+};
+
+const Car = connection.define('Car', carSchema, { timestamps: true, freezeTableName: true });
 
 export default Car;

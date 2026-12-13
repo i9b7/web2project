@@ -1,24 +1,20 @@
-import sequelize from '../config/database.js';
+import connection from '../config/database.js';
 import User from './User.js';
 import Car from './Car.js';
 import Rental from './Rental.js';
 
-// User 1 ---- N Rental
-User.hasMany(Rental, { foreignKey: 'userId' });
+// Each rental belongs to one user and one car
 Rental.belongsTo(User, { foreignKey: 'userId' });
-
-// Car 1 ---- N Rental
-Car.hasMany(Rental, { foreignKey: 'carId' });
 Rental.belongsTo(Car, { foreignKey: 'carId' });
 
-const syncDatabase = async () => {
-  try {
-    await sequelize.authenticate();
-    await sequelize.sync();
-    console.log('Database connected and tables are ready');
-  } catch (error) {
-    console.error('Database error:', error.message);
-  }
+const syncDatabase = () => {
+  return connection.sync()
+    .then(() => {
+      console.log('Database connected and tables are ready');
+    })
+    .catch((err) => {
+      console.log('Database error: ' + err.message);
+    });
 };
 
-export { sequelize, User, Car, Rental, syncDatabase };
+export { connection, User, Car, Rental, syncDatabase };

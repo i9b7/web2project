@@ -1,9 +1,9 @@
 import { Sequelize } from 'sequelize';
 
-const sequelize = new Sequelize({
+const connection = new Sequelize({
   dialect: 'sqlite',
   storage: './database.sqlite',
   logging: false
 });
 
-export default sequelize;
+export default connection;
