@@ -22,12 +22,6 @@ app.use(
   })
 );
 
-app.use((req, res, next) => {
-  res.locals.session = req.session;
-  res.locals.sortOrder = req.cookies.sortOrder || null;
-  next();
-});
-
 app.use('/', authRoutes);
 
 app.use(notFoundHandler);

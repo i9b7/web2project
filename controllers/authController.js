@@ -1,7 +1,7 @@
 import User from '../models/User.js';
 
 function showRegister(req, res) {
-res.render('register', { error: null });
+res.render('register', { error: null, session: req.session });
 }
 
 function register(req, res) {
@@ -23,12 +23,12 @@ role: newUser.role
 res.redirect('/login');
 })
 .catch((err) => {
-res.render('register', { error: err.message });
+res.render('register', { error: err.message, session: req.session });
 });
 }
 
 function showLogin(req, res) {
-res.render('login', { error: null });
+res.render('login', { error: null, session: req.session });
 }
 
 function login(req, res) {
@@ -38,7 +38,7 @@ const password = req.body.password;
 User.findOne({ where: { email: email, password: password } })
 .then((foundUser) => {
 if (!foundUser) {
-res.render('login', { error: 'Invalid email or password.' });
+res.render('login', { error: 'Invalid email or password.', session: req.session });
 return;
 }
 
@@ -51,15 +51,12 @@ return;
   res.redirect('/');
 })
 .catch((err) => {
-  res.render('login', { error: err.message });
+  res.render('login', { error: err.message, session: req.session });
 });
 }
 
 function logout(req, res) {
-req.session.destroy((err) => {
-if (err) {
-console.log(err);
-}
+req.session.destroy(() => {
 res.redirect('/login');
 });
 }
@@ -69,12 +66,12 @@ const order = req.body.sortOrder || req.query.sortOrder;
 if (order) {
 res.cookie('sortOrder', order);
 }
-res.redirect('back');
+res.redirect('/');
 }
 
 function clearSortOrder(req, res) {
 res.clearCookie('sortOrder');
-res.redirect('back');
+res.redirect('/');
 }
 
 export {
