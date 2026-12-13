@@ -1,37 +1,26 @@
 import express from 'express';
-import cookieParser from 'cookie-parser';
 import session from 'express-session';
-import { sequelize } from './models/index.js';
+import cookieParser from 'cookie-parser';
 import logger from './middleware/logger.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
-import carRoutes from './routes/carRoutes.js';
-import rentalRoutes from './routes/rentalRoutes.js';
-import apiRoutes from './routes/apiRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
 
-app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static('public'));
-
+app.use(express.json());
 app.use(cookieParser());
+app.use(logger);
+
 app.use(
   session({
-    secret: 'car-rental-secret-key',
+    secret: 'web2project-secret',
     resave: false,
-    saveUninitialized: false,
-    cookie: {
-      maxAge: 24 * 60 * 60 * 1000,
-      httpOnly: true
-    }
+    saveUninitialized: false
   })
 );
-
-app.use(logger);
 
 app.use((req, res, next) => {
   res.locals.session = req.session;
@@ -39,23 +28,9 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use('/cars', carRoutes);
-app.use('/', rentalRoutes);
-app.use('/api', apiRoutes);
 app.use('/', authRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-const startServer = async () => {
-  try {
-    await sequelize.sync();
-    app.listen(PORT, () => {
-      console.log('Server running on http://localhost:' + PORT);
-    });
-  } catch (err) {
-    console.error('Failed to start server:', err);
-  }
-};
-
-startServer();
+export default app;

@@ -1,15 +1,20 @@
-export const checkLogin = (req, res, next) => {
-  if (req.session && req.session.loggedin) {
-    return next();
+function checkAuth(req, res, next) {
+  if (req.session && req.session.user) {
+    next();
+  } else {
+    res.redirect('/login');
   }
-  return res.redirect('/login');
-};
+}
 
-export const checkAdmin = (req, res, next) => {
-  if (req.session && req.session.loggedin && req.session.role === 'admin') {
-    return next();
+function checkAdmin(req, res, next) {
+  if (req.session && req.session.user && req.session.user.role === 'admin') {
+    next();
+  } else {
+    res.status(403).render('error', {
+      status: 403,
+      message: 'You are not allowed to access this page.'
+    });
   }
-  return res.status(403).render('error', {
-    message: 'Access denied: Admin privileges required.'
-  });
-};
+}
+
+export { checkAuth, checkAdmin };

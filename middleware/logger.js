@@ -1,7 +1,5 @@
-const logger = (req, res, next) => {
-  const now = new Date().toISOString();
-  console.log('[' + now + '] ' + req.method + ' ' + req.originalUrl);
+function logger(req, res, next) {
+  console.log(req.method, req.url);
   next();
-};
-
+}
 export default logger;
