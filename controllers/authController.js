@@ -9,7 +9,7 @@ const userData = {
 username: req.body.username || req.body.name,
 email: req.body.email,
 password: req.body.password,
-role: req.body.role || 'customer'
+role: 'customer'
 };
 
 User.create(userData)
@@ -64,7 +64,7 @@ res.redirect('/login');
 function setSortOrder(req, res) {
 const order = req.body.sortOrder || req.query.sortOrder;
 if (order) {
-res.cookie('sortOrder', order);
+res.cookie('sortOrder', order, { maxAge: 86400000, httpOnly: true });
 }
 res.redirect('/');
 }
