@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<h2>My Rentals</h2>
+
+<% if (typeof rentals !== 'undefined' && rentals.length > 0) { %>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Car</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% rentals.forEach(function(rental) { %>
+        <tr>
+          <td>
+            <% if (rental.Car) { %>
+              <%= rental.Car.brand %> <%= rental.Car.model %> (<%= rental.Car.year %>)
+            <% } else { %>
+              Car #<%= rental.carId %>
+            <% } %>
+          </td>
+          <td><%= rental.startDate %></td>
+          <td><%= rental.endDate %></td>
+          <td><%= rental.totalPrice %></td>
+          <td><%= rental.status %></td>
+          <td>
+            <% if (rental.status === 'active') { %>
+              <form action="/rentals/<%= rental.id %>/cancel" method="POST" style="display:inline;">
+                <button type="submit">Cancel</button>
+              </form>
+            <% } else { %>
+              -
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>No rentals found.</p>
+<% } %>
+
+<br>
+<a href="/">Browse Cars</a>
+
+<%- include('../partials/footer') %>

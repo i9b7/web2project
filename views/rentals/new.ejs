@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<h2>Rent Car</h2>
+<% if (error) { %>
+  <p><%= error %></p>
+<% } %>
+
+<% if (car) { %>
+  <p>Car: <%= car.brand %> <%= car.model %> (<%= car.year %>)</p>
+  <p>Price Per Day: <%= car.pricePerDay %></p>
+  <form action="/rentals" method="POST">
+<input type="hidden" name="carId" value="<%= car.id %>">
+
+  <label for="startDate">Start Date:</label>
+<input type="date" id="startDate" name="startDate" required>
+
+<label for="endDate">End Date:</label>
+<input type="date" id="endDate" name="endDate" required>
+
+<button type="submit">Confirm Rental</button>
+</form>
+<% } %>
+<a href="/">Back to Cars</a>
+
+<%- include('../partials/footer') %>

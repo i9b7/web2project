@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<% const isEdit = typeof car !== 'undefined' && car && (car.id || car._id); %>
+<% const carId = isEdit ? (car.id || car._id) : ''; %>
+
+<h2><%= isEdit ? 'Edit Car' : 'Add New Car' %></h2>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+<form action="<%= isEdit ? '/cars/' + carId : '/cars' %>" method="POST">
+  <div>
+    <label for="brand">Brand:</label>
+    <input type="text" id="brand" name="brand" value="<%= isEdit && car.brand ? car.brand : '' %>" required>
+  </div>
+  <br>
+  <div>
+    <label for="model">Model:</label>
+    <input type="text" id="model" name="model" value="<%= isEdit && car.model ? car.model : '' %>" required>
+  </div>
+  <br>
+  <div>
+    <label for="year">Year:</label>
+    <input type="number" id="year" name="year" value="<%= isEdit && car.year ? car.year : '' %>" required>
+  </div>
+  <br>
+  <div>
+    <label for="dailyRate">Daily Rate:</label>
+    <input type="number" step="0.01" id="dailyRate" name="dailyRate" value="<%= isEdit && typeof car.dailyRate !== 'undefined' && car.dailyRate !== null ? car.dailyRate : (isEdit && typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null ? car.pricePerDay : '') %>" required>
+  </div>
+  <br>
+  <div>
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+      <% const currentStatus = isEdit && car.status ? car.status : 'available'; %>
+      <option value="available" <%= currentStatus === 'available' ? 'selected' : '' %>>Available</option>
+      <option value="rented" <%= currentStatus === 'rented' ? 'selected' : '' %>>Rented</option>
+      <option value="maintenance" <%= currentStatus === 'maintenance' ? 'selected' : '' %>>Maintenance</option>
+    </select>
+  </div>
+  <br>
+  <div>
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" rows="4"><%= isEdit && car.description ? car.description : '' %></textarea>
+  </div>
+  <br>
+  <button type="submit"><%= isEdit ? 'Update Car' : 'Create Car' %></button>
+  <a href="/cars">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>

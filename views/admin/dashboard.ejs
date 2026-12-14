@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<h2>Admin Dashboard</h2>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+<div>
+  <h3>Overview</h3>
+  <p><strong>Total Cars:</strong> <%= typeof cars !== 'undefined' && Array.isArray(cars) ? cars.length : (typeof stats !== 'undefined' && stats && typeof stats.totalCars !== 'undefined' ? stats.totalCars : 0) %></p>
+  <p><strong>Total Rentals:</strong> <%= typeof rentals !== 'undefined' && Array.isArray(rentals) ? rentals.length : (typeof stats !== 'undefined' && stats && typeof stats.totalRentals !== 'undefined' ? stats.totalRentals : 0) %></p>
+  <p><strong>Total Users:</strong> <%= typeof users !== 'undefined' && Array.isArray(users) ? users.length : (typeof stats !== 'undefined' && stats && typeof stats.totalUsers !== 'undefined' ? stats.totalUsers : 0) %></p>
+</div>
+
+<hr>
+
+<div>
+  <h3>Quick Actions</h3>
+  <a href="/cars">Manage Cars</a> |
+  <a href="/cars/new">Add New Car</a> |
+  <a href="/rentals">View Rentals</a>
+</div>
+
+<hr>
+
+<h3>Cars List</h3>
+<% if (typeof cars !== 'undefined' && Array.isArray(cars) && cars.length > 0) { %>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Car</th>
+        <th>Year</th>
+        <th>Daily Rate</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% cars.forEach(function(car) { %>
+        <% const id = car.id || car._id; %>
+        <tr>
+          <td><%= car.brand ? car.brand + ' ' : '' %><%= car.model  car.name  'Car' %></td>
+          <td><%= car.year || '-' %></td>
+          <td>$<%= typeof car.dailyRate !== 'undefined' && car.dailyRate !== null ? car.dailyRate : (typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null ? car.pricePerDay : '-') %></td>
+          <td><%= car.status || 'available' %></td>
+          <td>
+            <a href="/cars/<%= id %>">View</a> |
+            <a href="/cars/<%= id %>/edit">Edit</a>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>No cars found.</p>
+<% } %>
+
+<%- include('../partials/footer') %>
