@@ -22,13 +22,15 @@ app.use(express.static('public'));
 app.use(cookieParser());
 app.use(logger);
 
-app.use(
-    session({
-        secret: 'web2project-secret',
-        resave: false,
-        saveUninitialized: false
-    })
-);
+app.use(session({
+    secret: 'web2project-secret',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 1000 * 60 * 60,
+        httpOnly: true
+    }
+}));
 
 app.get('/', (req, res) => {
     res.redirect('/cars');
