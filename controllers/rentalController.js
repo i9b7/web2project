@@ -1,9 +1,10 @@
+
 import { Car, Rental, User } from '../models/index.js';
 
 export const getRentals = (req, res, next) => {
     Rental.findAll({
         where: {
-            userId: req.session.userId
+            userId: req.session.user.id
         },
         include: Car,
         order: [['startDate', 'DESC']]
@@ -73,7 +74,7 @@ export const rentCar = (req, res, next) => {
             endDate: endDate,
             totalPrice: totalPrice,
             status: 'active',
-            userId: req.session.userId,
+            userId: req.session.user.id,
             carId: car.id
         })
         .then(() => {
@@ -97,7 +98,7 @@ export const cancelRental = (req, res, next) => {
     Rental.findOne({
         where: {
             id: req.params.id,
-            userId: req.session.userId,
+            userId: req.session.user.id,
             status: 'active'
         }
     })

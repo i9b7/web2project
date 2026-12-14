@@ -1,3 +1,4 @@
+
 import express from 'express';
 
 import {
@@ -11,7 +12,7 @@ import {
 } from '../controllers/carController.js';
 
 import {
-    checkLogin,
+    checkAuth,
     checkAdmin
 } from '../middleware/auth.js';
 
@@ -19,16 +20,16 @@ const router = express.Router();
 
 router.get('/', getCars);
 
-router.get('/new', checkLogin, checkAdmin, addForm);
+router.get('/new', checkAuth, checkAdmin, addForm);
 
-router.post('/', checkLogin, checkAdmin, addCar);
+router.post('/', checkAuth, checkAdmin, addCar);
 
 router.get('/:id', getCar);
 
-router.get('/:id/edit', checkLogin, checkAdmin, editForm);
+router.get('/:id/edit', checkAuth, checkAdmin, editForm);
 
-router.post('/:id/edit', checkLogin, checkAdmin, editCar);
+router.post('/:id/edit', checkAuth, checkAdmin, editCar);
 
-router.post('/:id/delete', checkLogin, checkAdmin, deleteCar);
+router.post('/:id/delete', checkAuth, checkAdmin, deleteCar);
 
 export default router;
