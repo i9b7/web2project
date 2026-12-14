@@ -21,9 +21,10 @@ export const getRentals = (req, res, next) => {
 
 
 export const rentForm = (req, res, next) => {
-    Car.findOne({
-        where: { id: req.params.carId }
-    })
+  const carId = req.query.carId || req.params.carId;
+  Car.findOne({
+    where: { id: carId }
+  })
     .then(car => {
         if (!car || !car.available) {
             return res.status(400).render('error', {

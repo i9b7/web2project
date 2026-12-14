@@ -1,0 +1,35 @@
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.car-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.car-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.car-price {
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.badge-available {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.badge-unavailable {
+  color: #b91c1c;
+  font-weight: bold;
+}

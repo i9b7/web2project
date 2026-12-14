@@ -1,7 +1,7 @@
 import User from '../models/User.js';
 
 function showRegister(req, res) {
-res.render('register', { error: null, session: req.session });
+res.render('auth/register', { error: null, session: req.session });
 }
 
 function register(req, res) {
@@ -23,12 +23,12 @@ role: newUser.role
 res.redirect('/login');
 })
 .catch((err) => {
-res.render('register', { error: err.message, session: req.session });
+res.render('auth/register', { error: err.message, session: req.session });
 });
 }
 
 function showLogin(req, res) {
-res.render('login', { error: null, session: req.session });
+res.render('auth/login', { error: null, session: req.session });
 }
 
 function login(req, res) {
@@ -38,7 +38,7 @@ const password = req.body.password;
 User.findOne({ where: { email: email, password: password } })
 .then((foundUser) => {
 if (!foundUser) {
-res.render('login', { error: 'Invalid email or password.', session: req.session });
+res.render('auth/login', { error: 'Invalid email or password.', session: req.session });
 return;
 }
 
@@ -51,7 +51,7 @@ return;
   res.redirect('/');
 })
 .catch((err) => {
-  res.render('login', { error: err.message, session: req.session });
+  res.render('auth/login', { error: err.message, session: req.session });
 });
 }
 

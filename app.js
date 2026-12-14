@@ -4,6 +4,10 @@ import cookieParser from 'cookie-parser';
 import logger from './middleware/logger.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
+import carRoutes from './routes/carRoutes.js';
+import rentalRoutes from './routes/rentalRoutes.js';
+import apiRoutes from './routes/apiRoutes.js';
+import { syncDatabase } from './models/index.js';
 
 const app = express();
 
@@ -26,9 +30,24 @@ app.use(
   })
 );
 
+app.get('/', (req, res) => {
+  res.redirect('/cars');
+});
+
+app.use('/api', apiRoutes);
 app.use('/', authRoutes);
+app.use('/cars', carRoutes);
+app.use('/', rentalRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
 
 export default app;
+
+const PORT = 3000;
+
+syncDatabase().then(() => {
+  app.listen(PORT, () => {
+    console.log('Server running on http://localhost:' + PORT);
+  });
+});

@@ -1,7 +1,7 @@
 <%- include('../partials/header') %>
 
 <% if (typeof car !== 'undefined' && car) { %>
-  <h2><%= car.brand ? car.brand + ' ' : '' %><%= car.model  car.name  'Car Details' %></h2>
+  <h2><%= car.brand ? car.brand + ' ' : '' %><%= car.model  || car.name ||  'Car Details' %></h2>
 
   <% if (typeof car.year !== 'undefined' && car.year) { %>
     <p><strong>Year:</strong> <%= car.year %></p>
@@ -30,5 +30,4 @@
   <p>The requested car could not be found.</p>
   <a href="/">Back to Cars</a>
 <% } %>
-
 <%- include('../partials/footer') %>
