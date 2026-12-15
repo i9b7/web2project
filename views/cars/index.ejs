@@ -1,24 +1,28 @@
 <%- include('../partials/header') %>
 
-<h2>Available Cars</h2>
+<main class="page-container">
+  <h2>Available Cars</h2>
 
-<% if (typeof cars !== 'undefined' && cars && cars.length > 0) { %>
-  <div>
-    <% cars.forEach(function(car) { %>
-      <div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 12px;">
-        <h3><%= car.brand ? car.brand + ' ' : '' %><%= car.model ||  car.name || 'Car' %></h3>
-        <% if (typeof car.dailyRate !== 'undefined' && car.dailyRate !== null) { %>
-          <p>Daily Rate: <%= car.dailyRate %></p>
-        <% } else if (typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null) { %>
-          <p>Daily Rate: <%= car.pricePerDay %></p>
-        <% } %>
-        <a href="/cars/<%= car.id || car._id %>">View Details</a>
-        <a href="/rentals/new?carId=<%= car.id || car._id %>">Rent Car</a>
-      </div>
-    <% }); %>
-  </div>
-<% } else { %>
-  <p>No cars available.</p>
-<% } %>
+  <% if (typeof cars !== 'undefined' && cars && cars.length > 0) { %>
+    <div class="cars-grid">
+      <% cars.forEach(function(car) { %>
+        <div class="car-card">
+          <h3><%= (car.brand ? car.brand + ' ' : '') + (car.model || car.name || 'Car') %></h3>
+          <% if (typeof car.dailyRate !== 'undefined' && car.dailyRate !== null) { %>
+            <p class="car-price">Daily Rate: $<%= car.dailyRate %></p>
+          <% } else if (typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null) { %>
+            <p class="car-price">Daily Rate: $<%= car.pricePerDay %></p>
+          <% } %>
+          <div class="car-actions">
+            <a href="/cars/<%= car.id || car._id %>" class="btn-link">View Details</a>
+            <a href="/rentals/new?carId=<%= car.id || car._id %>" class="btn-primary-link">Rent Car</a>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <p class="empty-message">No cars available.</p>
+  <% } %>
+</main>
 
 <%- include('../partials/footer') %>

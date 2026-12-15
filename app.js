@@ -30,6 +30,16 @@ app.use(
   })
 );
 
+app.use((req, res, next) => {
+  const currentUser = req.session && req.session.user ? req.session.user : null;
+  res.locals.user = currentUser;
+  res.locals.loggedin = Boolean(currentUser);
+  res.locals.username = currentUser ? currentUser.username : null;
+  res.locals.role = currentUser ? currentUser.role : null;
+  next();
+});
+
+app.use(express.static('public'));
 app.get('/', (req, res) => {
   res.redirect('/cars');
 });
