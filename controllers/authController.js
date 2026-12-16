@@ -1,85 +1,63 @@
 import User from '../models/User.js';
+import Validator from '../utils/Validator.js';
+import { hashPassword, verifyPassword } from '../utils/password.js';
 
-function showRegister(req, res) {
-res.render('auth/register', { error: null, session: req.session });
-}
+const renderAuth = (res, mode, error = null, values = {}, status = 200) =>
+  res.status(status).render('auth/' + mode, { mode, error, values });
+export const showRegister = (req, res) => renderAuth(res, 'register');
+export const showLogin = (req, res) => renderAuth(res, 'login');
 
-function register(req, res) {
-const userData = {
-username: req.body.username || req.body.name,
-email: req.body.email,
-password: req.body.password,
-role: 'customer'
+const startSession = (req, res, next, user) => {
+  req.session.regenerate(error => {
+    if (error) return next(error);
+    req.session.user = { id: user.id, username: user.username, role: user.role };
+    req.session.loggedin = true;
+    req.session.username = user.username;
+    req.session.role = user.role;
+    req.session.cookie.maxAge = req.body.remember === 'on' ? 7 * 86400000 : 86400000;
+    req.session.save(error => {
+      if (error) return next(error);
+      res.redirect(user.role === 'admin' ? '/admin' : '/cars');
+    });
+  });
 };
-
-User.create(userData)
-.then((newUser) => {
-req.session.user = {
-id: newUser.id,
-username: newUser.username,
-email: newUser.email,
-role: newUser.role
+export const register = (req, res, next) => {
+  const values = { username: String(req.body.username || '').trim(), email: String(req.body.email || '').trim().toLowerCase() };
+  const validator = new Validator();
+  validator.data = { username: values.username, email: values.email, password: req.body.password };
+  const data = validator.data;
+  if (!validator.isNonEmpty(data.username) || !validator.isValidEmail(data.email) || !validator.isValidPassword(data.password)) {
+    return renderAuth(res, 'register', 'أدخل الاسم وبريدًا صحيحًا وكلمة مرور من 4 أحرف على الأقل.', values, 400);
+  }
+  if (req.body.password !== req.body.confirmPassword) return renderAuth(res, 'register', 'تأكيد كلمة المرور غير مطابق.', values, 400);
+  User.create({ username: values.username, email: values.email, password: hashPassword(data.password), role: 'customer' })
+    .then(user => startSession(req, res, next, user))
+    .catch(error => {
+      if (error.name === 'SequelizeUniqueConstraintError') return renderAuth(res, 'register', 'الاسم أو البريد الإلكتروني مستخدم مسبقًا.', values, 409);
+      next(error);
+    });
 };
-res.redirect('/login');
-})
-.catch((err) => {
-res.render('auth/register', { error: err.message, session: req.session });
-});
-}
-
-function showLogin(req, res) {
-res.render('auth/login', { error: null, session: req.session });
-}
-
-function login(req, res) {
-const email = req.body.email;
-const password = req.body.password;
-
-User.findOne({ where: { email: email, password: password } })
-.then((foundUser) => {
-if (!foundUser) {
-res.render('auth/login', { error: 'Invalid email or password.', session: req.session });
-return;
-}
-
-  req.session.user = {
-    id: foundUser.id,
-    username: foundUser.username,
-    email: foundUser.email,
-    role: foundUser.role
-  };
-  res.redirect('/');
-})
-.catch((err) => {
-  res.render('auth/login', { error: err.message, session: req.session });
-});
-}
-
-function logout(req, res) {
-req.session.destroy(() => {
-res.redirect('/login');
-});
-}
-
-function setSortOrder(req, res) {
-const order = req.body.sortOrder || req.query.sortOrder;
-if (order) {
-res.cookie('sortOrder', order, { maxAge: 86400000, httpOnly: true });
-}
-res.redirect('/');
-}
-
-function clearSortOrder(req, res) {
-res.clearCookie('sortOrder');
-res.redirect('/');
-}
-
-export {
-showRegister,
-register,
-showLogin,
-login,
-logout,
-setSortOrder,
-clearSortOrder
+export const login = (req, res, next) => {
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const password = String(req.body.password || '');
+  User.findOne({ where: { email: email } }).then(user => {
+    if (!user  || !verifyPassword(password, user.password)) return renderAuth(res, 'login', 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', { email: email }, 401);
+    startSession(req, res, next, user);
+  }).catch(next);
+};
+export const logout = (req, res, next) => {
+  req.session.destroy(error => {
+    if (error) return next(error);
+    res.clearCookie('connect.sid');
+    res.redirect('/login');
+  });
+};
+export const setSortOrder = (req, res) => {
+  const sort = req.body.sortOrder  || req.query.sortOrder;
+  if (sort === 'featured' || sort === 'newest' || sort === 'price_asc' || sort === 'price_desc') res.cookie('sortOrder', sort, { maxAge: 30 * 86400000, httpOnly: true, sameSite: 'lax' });
+  res.redirect('/cars');
+};
+export const clearSortOrder = (req, res) => {
+  res.clearCookie('sortOrder');
+  res.redirect('/cars');
 };
