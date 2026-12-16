@@ -8,7 +8,7 @@
   --white:#fff;
   --shadow:0 3px 10px #3224140c;
   --radius:13px;
-  font-family:Tahoma,Arial,sans-serif;
+  font-family:"Cairo",Tahoma,Arial,sans-serif;
   color:var(--ink);
   background:#fcfaf5;
   font-synthesis:none
@@ -173,7 +173,7 @@ form {
   display:flex;
   align-items:center;
   gap:12px;
-  font:bold 32px/1.1 Arial,sans-serif;
+  font:bold 32px/1.1 "Cairo",Arial,sans-serif;
   letter-spacing:-1px;
   white-space:nowrap
 }
@@ -524,7 +524,7 @@ input[type=checkbox],input[type=radio] {
 
 .footer-brand {
   direction:ltr;
-  font:700 18px Arial,sans-serif;
+  font:700 18px "Cairo",Arial,sans-serif;
   color:var(--ink)
 }
 
@@ -647,7 +647,7 @@ input[type=checkbox],input[type=radio] {
 
 .error-code {
   display:block;
-  font:800 70px/1.2 Arial,sans-serif;
+  font:800 70px/1.2 "Cairo",Arial,sans-serif;
   color:var(--accent);
   margin-bottom:12px
 }

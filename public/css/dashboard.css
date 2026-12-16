@@ -127,7 +127,7 @@
 }
 
 .stat-box h2 {
-  font:800 34px/1.5 Tahoma,Arial,sans-serif;
+  font:800 34px/1.5 "Cairo",Tahoma,Arial,sans-serif;
   white-space:nowrap;
   color:#090d13
 }
