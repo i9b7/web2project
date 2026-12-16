@@ -1,33 +1,3 @@
-<%- include('../partials/header') %>
-
-<% if (typeof car !== 'undefined' && car) { %>
-  <h2><%= car.brand ? car.brand + ' ' : '' %><%= car.model  || car.name ||  'Car Details' %></h2>
-
-  <% if (typeof car.year !== 'undefined' && car.year) { %>
-    <p><strong>Year:</strong> <%= car.year %></p>
-  <% } %>
-
-  <% if (typeof car.dailyRate !== 'undefined' && car.dailyRate !== null) { %>
-    <p><strong>Daily Rate:</strong> $<%= car.dailyRate %></p>
-  <% } else if (typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null) { %>
-    <p><strong>Daily Rate:</strong> $<%= car.pricePerDay %></p>
-  <% } %>
-
-  <% if (typeof car.description !== 'undefined' && car.description) { %>
-    <p><strong>Description:</strong> <%= car.description %></p>
-  <% } %>
-
-  <% if (typeof car.status !== 'undefined' && car.status) { %>
-    <p><strong>Status:</strong> <%= car.status %></p>
-  <% } %>
-
-  <div>
-    <a href="/rentals/new?carId=<%= car.id || car._id %>">Rent This Car</a>
-    <a href="/">Back to Cars</a>
-  </div>
-<% } else { %>
-  <h2>Car Not Found</h2>
-  <p>The requested car could not be found.</p>
-  <a href="/">Back to Cars</a>
-<% } %>
+<%- include('../partials/header', { pageTitle: carTitle(car) }) %>
+<%- include('../partials/carDetail', { car, error }) %>
 <%- include('../partials/footer') %>

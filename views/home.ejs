@@ -1,0 +1,21 @@
+<%- include('./partials/header', { pageTitle: 'الرئيسية' }) %>
+<section class="hero home-hero">
+  <div class="container">
+    <p class="eyebrow">أهلًا بك في CarRental</p>
+    <h1>سيارتك المناسبة، لرحلة أجمل</h1>
+    <p class="home-intro">في CarRental نسهّل عليك اختيار سيارة تناسب يومك ورحلاتك. تصفّح سياراتنا، تعرّف على مواصفاتها وأسعارها، واحجز سيارتك بخطوات بسيطة وواضحة.</p>
+    <a class="button button-primary" href="#featured-cars">اكتشف سياراتنا <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+<section class="container featured-section" id="featured-cars" aria-labelledby="featured-heading">
+  <div class="page-heading">
+    <div><p class="eyebrow">اختيارات تناسب رحلتك</p><h2 id="featured-heading">من سياراتنا</h2></div>
+  </div>
+  <% if (cars.length) { %>
+    <div class="cars-grid"><%- include('./partials/carCards', { cars }) %></div>
+  <% } else { %>
+    <div class="empty-state panel"><h2>تشكيلتنا تتجدد قريبًا</h2><p>عد لزيارتنا للاطلاع على السيارات المتاحة.</p></div>
+  <% } %>
+  <div class="all-cars-action"><a class="button button-outline" href="/cars">عرض جميع السيارات <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+</section>
+<%- include('./partials/footer') %>

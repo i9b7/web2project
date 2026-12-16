@@ -1,0 +1,30 @@
+<% for (let i = 0; i < cars.length; i++) { const car = cars[i]; %>
+<article class="car-card panel">
+<a class="car-image-link" href="/cars/<%= car.id %>" aria-label="تفاصيل <%= carTitle(car) %>">
+<%- include('./photo', { car }) %>
+<span class="badge photo-badge <%= car.available ? 'available' : 'rented' %>">
+<span class="status-dot">
+</span>
+<%= car.available ? 'متاحة' : 'غير متاحة' %>
+</span>
+</a>
+<div class="car-card-content">
+<h2>
+<a href="/cars/<%= car.id %>">
+<%= carTitle(car) %>
+</a>
+</h2>
+<p class="car-meta">
+<%= categories[car.category] || 'سيدان' %>
+<span>|</span>
+<%= car.transmission === 'manual' ? 'يدوي' : 'أوتوماتيك' %>
+</p>
+<p class="car-price">
+<strong>
+<%= money(car.pricePerDay) %>
+</strong> ريال <span>/ يوم</span>
+</p>
+<a class="button button-primary full-width" href="/cars/<%= car.id %>">التفاصيل والحجز</a>
+</div>
+</article>
+<% } %>

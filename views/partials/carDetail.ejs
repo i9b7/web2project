@@ -1,0 +1,97 @@
+<section class="container details-page">
+<div class="breadcrumb-row">
+<nav class="breadcrumbs" aria-label="مسار الصفحة">
+<a href="/">الرئيسية</a>
+<span>‹</span>
+<a href="/cars">السيارات</a>
+<span>‹</span>
+<span>
+<%= carTitle(car) %>
+</span>
+</nav>
+<a class="back-link" href="/cars">
+<svg class="icon">
+<use href="#i-arrow"/>
+</svg>العودة لقائمة السيارات</a>
+</div>
+<div class="details-layout">
+<div class="detail-gallery">
+<div class="main-car-image">
+<%- include('./photo', { car }) %>
+</div>
+<div class="gallery-caption">
+<svg class="icon">
+<use href="#i-car"/>
+</svg>
+<span>
+<%= carTitle(car) %>
+</span>
+</div>
+</div>
+<div class="car-overview">
+<h1>
+<%= carTitle(car) %>
+</h1>
+<ul class="feature-list">
+<li>
+<svg class="icon">
+<use href="#i-car"/>
+</svg>
+<%= categories[car.category] %>
+</li>
+<li>
+<svg class="icon">
+<use href="#i-clock"/>
+</svg>
+<%= money(car.pricePerDay) %> ريال / يوم</li>
+<li>
+<svg class="icon">
+<use href="#i-doors"/>
+</svg>
+<%= car.doors %> أبواب</li>
+<li>
+<svg class="icon">
+<use href="#i-gear"/>
+</svg>
+<%= car.transmission === 'manual' ? 'يدوي' : 'أوتوماتيك' %>
+</li>
+</ul>
+<hr>
+<span class="badge <%= car.available ? 'available' : 'rented' %>">
+<span class="status-dot">
+</span>
+<%= car.available ? 'متاحة فورًا' : 'غير متاحة حاليًا' %>
+</span>
+</div>
+<%- include('./booking', { car, error }) %>
+<div class="specifications panel">
+<div>
+<span>الفئة</span>
+<strong>
+<%= categories[car.category] %>
+</strong>
+</div>
+<div>
+<span>عدد الأبواب</span>
+<strong>
+<%= car.doors %> أبواب</strong>
+</div>
+<div>
+<span>عدد المقاعد</span>
+<strong>
+<%= car.seats %> مقاعد</strong>
+</div>
+<div>
+<span>السعر اليومي</span>
+<strong class="accent">
+<%= money(car.pricePerDay) %> ريال / يوم</strong>
+</div>
+<div class="description">
+<span>الوصف والمواصفات</span>
+<p>
+<%= car.description || 'سيارة مريحة لرحلاتك اليومية. تواصل معنا لمعرفة المزيد عن التجهيزات.' %>
+</p>
+</div>
+</div>
+</div>
+</section>

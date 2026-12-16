@@ -1,7 +1,19 @@
-<%- include('./partials/header') %>
-
-<h2>Error</h2>
-<p><%= typeof message !== 'undefined' && message ? message : 'Something went wrong.' %></p>
-<a href="/">Back to Home</a>
-
+<%- include('./partials/header', { pageTitle: 'تعذر إكمال الطلب' }) %>
+<section class="container error-page">
+<div class="panel error-panel">
+<span class="error-code">
+<%= typeof status !== 'undefined' ? status : 500 %>
+</span>
+<h1>تعذر إكمال الطلب</h1>
+<p role="alert">
+<%= message || 'حدث خطأ غير متوقع.' %>
+</p>
+<div class="form-actions">
+<a class="button button-primary" href="/cars">العودة للسيارات</a>
+<% if (role === 'admin') { %>
+<a class="button button-outline" href="/admin">لوحة التحكم</a>
+<% } %>
+</div>
+</div>
+</section>
 <%- include('./partials/footer') %>

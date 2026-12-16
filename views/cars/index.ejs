@@ -1,28 +1,76 @@
-<%- include('../partials/header') %>
-
-<main class="page-container">
-  <h2>Available Cars</h2>
-
-  <% if (typeof cars !== 'undefined' && cars && cars.length > 0) { %>
-    <div class="cars-grid">
-      <% cars.forEach(function(car) { %>
-        <div class="car-card">
-          <h3><%= (car.brand ? car.brand + ' ' : '') + (car.model || car.name || 'Car') %></h3>
-          <% if (typeof car.dailyRate !== 'undefined' && car.dailyRate !== null) { %>
-            <p class="car-price">Daily Rate: $<%= car.dailyRate %></p>
-          <% } else if (typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null) { %>
-            <p class="car-price">Daily Rate: $<%= car.pricePerDay %></p>
-          <% } %>
-          <div class="car-actions">
-            <a href="/cars/<%= car.id || car._id %>" class="btn-link">View Details</a>
-            <a href="/rentals/new?carId=<%= car.id || car._id %>" class="btn-primary-link">Rent Car</a>
-          </div>
-        </div>
-      <% }); %>
-    </div>
-  <% } else { %>
-    <p class="empty-message">No cars available.</p>
-  <% } %>
-</main>
-
+<%- include('../partials/header', { pageTitle: 'السيارات' }) %>
+<section class="hero">
+<div class="container">
+<h1>اختر سيارتك المثالية وانطلق بثقة</h1>
+<p>تصفح تشكيلة واسعة من السيارات الحديثة بأسعار منافسة</p>
+</div>
+</section>
+<section class="container catalog-section" aria-label="قائمة السيارات">
+<form class="filter-bar panel" action="/cars" method="get">
+<label>الفئة<select name="category">
+<option value="">الكل</option>
+<% const categoryValues = ['sedan', 'family', 'luxury', 'economy']; %>
+<% for (let i = 0; i < categoryValues.length; i++) { const value = categoryValues[i]; %>
+<option value="<%= value %>" <%= category === value ? 'selected' : '' %>>
+<%= categories[value] %>
+</option>
+<% } %>
+</select>
+</label>
+<label>الترتيب<select name="sort">
+<option value="featured" <%= sort === 'featured' ? 'selected' : '' %>>المميزة أولًا</option>
+<option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>الأحدث أولًا</option>
+<option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>السعر: من الأقل للأعلى</option>
+<option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>السعر: من الأعلى للأقل</option>
+</select>
+</label>
+<label>الحالة<select name="availability">
+<option value="">الكل</option>
+<option value="available" <%= availability === 'available' ? 'selected' : '' %>>متاحة</option>
+<option value="rented" <%= availability === 'rented' ? 'selected' : '' %>>غير متاحة</option>
+</select>
+</label>
+<label class="search-label">
+<span class="sr-only">ابحث عن سيارة</span>
+<input type="search" name="search" value="<%= search %>" placeholder="ابحث عن سيارتك...">
+<svg class="icon">
+<use href="#i-search"/>
+</svg>
+</label>
+<button class="button button-outline" type="submit">
+<svg class="icon">
+<use href="#i-filter"/>
+</svg>تصفية النتائج</button>
+</form>
+<div class="catalog-meta">
+<span>
+<%= cars.length %> سيارة تناسب رحلتك</span>
+<div class="preference-actions">
+<form action="/sort" method="post">
+<input type="hidden" name="sortOrder" value="<%= sort %>">
+<button class="text-button" type="submit">حفظ ترتيب العرض</button>
+</form>
+<% if (savedSort) { %>
+<span class="saved-preference">ترتيبك المفضل محفوظ</span>
+<form action="/sort/clear" method="post">
+<button class="text-button" type="submit">مسح التفضيل</button>
+</form>
+<% } %>
+</div>
+</div>
+<% if (cars.length) { %>
+<div class="cars-grid">
+<%- include('../partials/carCards', { cars }) %>
+</div>
+<% } else { %>
+<div class="empty-state panel">
+<svg class="icon">
+<use href="#i-search"/>
+</svg>
+<h2>ما لقينا سيارة بهذه الخيارات</h2>
+<p>جرّب تغيير الفئة أو كلمات البحث.</p>
+<a class="button button-primary" href="/cars">عرض كل السيارات</a>
+</div>
+<% } %>
+</section>
 <%- include('../partials/footer') %>

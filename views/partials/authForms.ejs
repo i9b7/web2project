@@ -1,0 +1,70 @@
+<section class="auth-stage">
+<div class="auth-panels single-auth-panel">
+<% if (mode === 'register') { %>
+<div class="auth-card panel register-card">
+<h1>
+<svg class="icon">
+<use href="#i-user"/>
+</svg>إنشاء حساب جديد</h1>
+<% if (error && mode === 'register') { %>
+<p class="alert" role="alert">
+<%= error %>
+</p>
+<% } %>
+<form action="/register" method="post" class="auth-form">
+<label for="register-name">الاسم الكامل</label>
+<input id="register-name" name="username" autocomplete="name" placeholder="الاسم الثنائي أو الثلاثي" value="<%= mode === 'register' ? (values.username || '') : '' %>" required>
+<label for="register-email">البريد الإلكتروني</label>
+<input type="email" dir="ltr" id="register-email" name="email" autocomplete="email" placeholder="example@email.com" value="<%= mode === 'register' ? (values.email || '') : '' %>" required>
+<label for="register-password">كلمة المرور</label>
+<div class="password-field">
+<input type="password" dir="ltr" id="register-password" name="password" autocomplete="new-password" placeholder="••••••••" minlength="4" required>
+<svg class="icon">
+<use href="#i-lock"/>
+</svg>
+</div>
+<label for="confirm-password">تأكيد كلمة المرور</label>
+<div class="password-field">
+<input type="password" dir="ltr" id="confirm-password" name="confirmPassword" autocomplete="new-password" placeholder="••••••••" minlength="4" required>
+<svg class="icon">
+<use href="#i-lock"/>
+</svg>
+</div>
+<button class="button button-primary full-width" type="submit">إنشاء الحساب</button>
+</form>
+<p class="auth-switch">لديك حساب بالفعل؟ <a href="/login">تسجيل الدخول</a>
+</p>
+</div>
+<% } else { %>
+<div class="auth-card panel login-card">
+<h1>
+<svg class="icon">
+<use href="#i-user"/>
+</svg>تسجيل الدخول</h1>
+<% if (error && mode === 'login') { %>
+<p class="alert" role="alert">
+<%= error %>
+</p>
+<% } %>
+<form action="/login" method="post" class="auth-form">
+<label for="login-email">البريد الإلكتروني</label>
+<input type="email" dir="ltr" id="login-email" name="email" autocomplete="email" placeholder="example@email.com" value="<%= mode === 'login' ? (values.email || '') : '' %>" required>
+<label for="login-password">كلمة المرور</label>
+<div class="password-field">
+<input type="password" dir="ltr" id="login-password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+<svg class="icon">
+<use href="#i-lock"/>
+</svg>
+</div>
+<div class="remember-row">
+<label>
+<input type="checkbox" name="remember">تذكرني</label>
+</div>
+<button class="button button-primary full-width" type="submit">تسجيل الدخول</button>
+</form>
+<p class="auth-switch">ليس لديك حساب؟ <a href="/register">إنشاء حساب جديد</a>
+</p>
+</div>
+<% } %>
+</div>
+</section>

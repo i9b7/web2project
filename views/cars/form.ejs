@@ -1,52 +1,89 @@
-<%- include('../partials/header') %>
-
-<% const isEdit = typeof car !== 'undefined' && car && (car.id || car._id); %>
-<% const carId = isEdit ? (car.id || car._id) : ''; %>
-
-<h2><%= isEdit ? 'Edit Car' : 'Add New Car' %></h2>
-
-<% if (typeof error !== 'undefined' && error) { %>
-  <p style="color: red;"><%= error %></p>
+<%- include('../partials/header', { pageTitle: isEdit ? 'تعديل السيارة' : 'إضافة سيارة جديدة' }) %>
+<section class="container form-page">
+<div class="breadcrumb-row">
+<nav class="breadcrumbs" aria-label="مسار الصفحة">
+<a href="/">الرئيسية</a>
+<span>‹</span>
+<a href="/admin/cars">إدارة السيارات</a>
+<span>‹</span>
+<strong>
+<%= isEdit ? 'تعديل السيارة' : 'إضافة سيارة جديدة' %>
+</strong>
+</nav>
+<a class="back-link" href="/admin/cars">
+<svg class="icon">
+<use href="#i-arrow"/>
+</svg>العودة لإدارة السيارات</a>
+</div>
+<div class="car-form-panel panel">
+<h1>
+<svg class="icon">
+<use href="#i-car"/>
+</svg>
+<%= isEdit ? 'تعديل بيانات السيارة' : 'إضافة سيارة جديدة' %>
+</h1>
+<% if (error) { %>
+<p class="alert" role="alert">
+<%= error %>
+</p>
 <% } %>
-
-<form action="<%= isEdit ? '/cars/' + carId : '/cars' %>" method="POST">
-  <div>
-    <label for="brand">Brand:</label>
-    <input type="text" id="brand" name="brand" value="<%= isEdit && car.brand ? car.brand : '' %>" required>
-  </div>
-  <br>
-  <div>
-    <label for="model">Model:</label>
-    <input type="text" id="model" name="model" value="<%= isEdit && car.model ? car.model : '' %>" required>
-  </div>
-  <br>
-  <div>
-    <label for="year">Year:</label>
-    <input type="number" id="year" name="year" value="<%= isEdit && car.year ? car.year : '' %>" required>
-  </div>
-  <br>
-  <div>
-    <label for="dailyRate">Daily Rate:</label>
-    <input type="number" step="0.01" id="dailyRate" name="dailyRate" value="<%= isEdit && typeof car.dailyRate !== 'undefined' && car.dailyRate !== null ? car.dailyRate : (isEdit && typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null ? car.pricePerDay : '') %>" required>
-  </div>
-  <br>
-  <div>
-    <label for="status">Status:</label>
-    <select id="status" name="status">
-      <% const currentStatus = isEdit && car.status ? car.status : 'available'; %>
-      <option value="available" <%= currentStatus === 'available' ? 'selected' : '' %>>Available</option>
-      <option value="rented" <%= currentStatus === 'rented' ? 'selected' : '' %>>Rented</option>
-      <option value="maintenance" <%= currentStatus === 'maintenance' ? 'selected' : '' %>>Maintenance</option>
-    </select>
-  </div>
-  <br>
-  <div>
-    <label for="description">Description:</label>
-    <textarea id="description" name="description" rows="4"><%= isEdit && car.description ? car.description : '' %></textarea>
-  </div>
-  <br>
-  <button type="submit"><%= isEdit ? 'Update Car' : 'Create Car' %></button>
-  <a href="/cars">Cancel</a>
+<form action="<%= isEdit ? '/cars/' + car.id + '/edit' : '/cars' %>" method="post" class="car-form">
+<label>ماركة السيارة<input name="brand" value="<%= car.brand || '' %>" placeholder="مثال: تويوتا" maxlength="60" required>
+</label>
+<label>اسم السيارة / الموديل<input name="model" value="<%= car.model || '' %>" placeholder="مثال: كامري" maxlength="60" required>
+</label>
+<label>الموديل / السنة<input type="number" name="year" value="<%= car.year || '' %>" placeholder="مثال: 2025" min="1900" max="2100" required>
+</label>
+<label>السعر اليومي (ريال)<input type="number" name="pricePerDay" value="<%= car.pricePerDay || '' %>" placeholder="مثال: 180" min="1" step="0.01" required>
+</label>
+<label>الفئة<select name="category">
+<% const categoryValues = ['sedan', 'family', 'luxury', 'economy']; %>
+<% for (let i = 0; i < categoryValues.length; i++) { const value = categoryValues[i]; %>
+<option value="<%= value %>" <%= car.category === value ? 'selected' : '' %>>
+<%= categories[value] %>
+</option>
+<% } %>
+</select>
+</label>
+<label>ناقل الحركة<select name="transmission">
+<option value="automatic" <%= car.transmission !== 'manual' ? 'selected' : '' %>>أوتوماتيك</option>
+<option value="manual" <%= car.transmission === 'manual' ? 'selected' : '' %>>يدوي</option>
+</select>
+</label>
+<label class="span-two">رابط صورة السيارة<input type="url" dir="ltr" name="imageUrl" value="<%= car.imageUrl || '' %>" placeholder="https://example.com/car-image.jpg">
+<small>اختياري؛ تُعرض صورة السيارة الافتراضية عند تركه فارغًا.</small>
+</label>
+<label>عدد الركاب / المقاعد<select name="seats">
+<% const seats = [2,4,5,7,8,9,12]; %>
+<% for (let i = 0; i < seats.length; i++) { const number = seats[i]; %>
+<option value="<%= number %>" <%= Number(car.seats || 5) === number ? 'selected' : '' %>>
+<%= number %> مقاعد</option>
+<% } %>
+</select>
+</label>
+<label>عدد الأبواب<select name="doors">
+<% for (let number = 2; number <= 6; number++) { %>
+<option value="<%= number %>" <%= Number(car.doors || 4) === number ? 'selected' : '' %>>
+<%= number %> أبواب</option>
+<% } %>
+</select>
+</label>
+<fieldset class="availability-field span-two">
+<legend>حالة السيارة</legend>
+<label>
+<input type="radio" name="available" value="true" <%= car.available !== false ? 'checked' : '' %>>متاحة</label>
+<label>
+<input type="radio" name="available" value="false" <%= car.available === false ? 'checked' : '' %>>غير متاحة</label>
+</fieldset>
+<label class="span-two">الوصف والمواصفات<textarea name="description" rows="4" maxlength="2000" placeholder="اكتب مواصفات السيارة وتفاصيلها هنا...">
+<%= car.description || '' %>
+</textarea>
+</label>
+<div class="form-actions span-two">
+<button class="button button-primary" type="submit">حفظ بيانات السيارة</button>
+<a class="button button-outline" href="/admin/cars">إلغاء</a>
+</div>
 </form>
-
+</div>
+</section>
 <%- include('../partials/footer') %>

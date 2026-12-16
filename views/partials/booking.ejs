@@ -1,0 +1,56 @@
+<aside class="booking-panel panel">
+<h2>نموذج حجز السيارة</h2>
+<div class="booking-body">
+<% if (error) { %>
+<p class="alert" role="alert">
+<%= error %>
+</p>
+<% } %>
+<% if (car.available) { %>
+<form action="/rentals" method="post" class="booking-form" data-price="<%= car.pricePerDay %>">
+<input type="hidden" name="carId" value="<%= car.id %>">
+<label for="startDate">تاريخ الاستلام</label>
+<input type="date" lang="en" id="startDate" name="startDate" min="<%= today %>" required>
+<label for="endDate">تاريخ الإرجاع</label>
+<input type="date" lang="en" id="endDate" name="endDate" min="<%= today %>" required>
+<dl class="booking-summary">
+<div>
+<dt>عدد الأيام:</dt>
+<dd data-days>—</dd>
+</div>
+<div>
+<dt>السعر اليومي:</dt>
+<dd>
+<%= money(car.pricePerDay) %> ريال</dd>
+</div>
+<div class="total-row">
+<dt>الإجمالي التقديري:</dt>
+<dd>
+<span data-total>—</span> ريال</dd>
+</div>
+</dl>
+<% if (loggedin) { %>
+<button class="button button-primary full-width" type="submit">تأكيد الحجز</button>
+<% } else { %>
+<a class="button button-primary full-width" href="/login">سجّل الدخول للحجز</a>
+<% } %>
+</form>
+<% } else { %>
+<div class="empty-booking">
+<svg class="icon">
+<use href="#i-calendar"/>
+</svg>
+<p>هذه السيارة غير متاحة للحجز حاليًا.</p>
+<a class="button button-outline" href="/cars?availability=available">تصفح السيارات المتاحة</a>
+</div>
+<% } %>
+</div>
+<% if (role === 'admin') { %>
+<div class="booking-admin-actions">
+<a class="button button-outline" href="/cars/<%= car.id %>/edit">تعديل بيانات السيارة</a>
+<form action="/cars/<%= car.id %>/delete" method="post" data-confirm="هل تريد حذف هذه السيارة؟">
+<button class="button button-danger" type="submit">حذف السيارة</button>
+</form>
+</div>
+<% } %>
+</aside>

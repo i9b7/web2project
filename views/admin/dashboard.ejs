@@ -1,59 +1,190 @@
-<%- include('../partials/header') %>
-
-<h2>Admin Dashboard</h2>
-
-<% if (typeof error !== 'undefined' && error) { %>
-  <p style="color: red;"><%= error %></p>
-<% } %>
-
-<div>
-  <h3>Overview</h3>
-  <p><strong>Total Cars:</strong> <%= typeof cars !== 'undefined' && Array.isArray(cars) ? cars.length : (typeof stats !== 'undefined' && stats && typeof stats.totalCars !== 'undefined' ? stats.totalCars : 0) %></p>
-  <p><strong>Total Rentals:</strong> <%= typeof rentals !== 'undefined' && Array.isArray(rentals) ? rentals.length : (typeof stats !== 'undefined' && stats && typeof stats.totalRentals !== 'undefined' ? stats.totalRentals : 0) %></p>
-  <p><strong>Total Users:</strong> <%= typeof users !== 'undefined' && Array.isArray(users) ? users.length : (typeof stats !== 'undefined' && stats && typeof stats.totalUsers !== 'undefined' ? stats.totalUsers : 0) %></p>
-</div>
-
+<%- include('../partials/header', { pageTitle: 'لوحة التحكم' }) %>
+<div class="dashboard-layout">
+<aside class="dashboard-sidebar">
+<nav aria-label="إدارة الموقع">
+<a class="<%= panel === 'overview' ? 'active' : '' %>" href="/admin">
+<svg class="icon">
+<use href="#i-grid"/>
+</svg>لوحة التحكم</a>
+<a class="<%= panel === 'cars' ? 'active' : '' %>" href="/admin/cars">
+<svg class="icon">
+<use href="#i-car"/>
+</svg>إدارة السيارات</a>
+<a class="<%= panel === 'rentals' ? 'active' : '' %>" href="/admin/rentals">
+<svg class="icon">
+<use href="#i-calendar"/>
+</svg>سجل الحجوزات</a>
+<a class="<%= panel === 'reports' ? 'active' : '' %>" href="/admin/reports">
+<svg class="icon">
+<use href="#i-chart"/>
+</svg>إحصائيات التقارير</a>
 <hr>
-
+<a href="/cars">
+<svg class="icon">
+<use href="#i-arrow"/>
+</svg>العودة للموقع</a>
+</nav>
+</aside>
+<section class="dashboard-main">
+<div class="dashboard-summary">
+<article class="stat-box panel">
 <div>
-  <h3>Quick Actions</h3>
-  <a href="/cars">Manage Cars</a> |
-  <a href="/cars/new">Add New Car</a> |
-  <a href="/rentals">View Rentals</a>
+<p>إجمالي السيارات</p>
+<h2>
+<%= stats.totalCars %>
+<span>سيارة</span>
+</h2>
 </div>
-
-<hr>
-
-<h3>Cars List</h3>
-<% if (typeof cars !== 'undefined' && Array.isArray(cars) && cars.length > 0) { %>
-  <table border="1" cellpadding="8" cellspacing="0">
-    <thead>
-      <tr>
-        <th>Car</th>
-        <th>Year</th>
-        <th>Daily Rate</th>
-        <th>Status</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% cars.forEach(function(car) { %>
-        <% const id = car.id || car._id; %>
-        <tr>
-          <td><%= car.brand ? car.brand + ' ' : '' %><%= car.model  car.name  'Car' %></td>
-          <td><%= car.year || '-' %></td>
-          <td>$<%= typeof car.dailyRate !== 'undefined' && car.dailyRate !== null ? car.dailyRate : (typeof car.pricePerDay !== 'undefined' && car.pricePerDay !== null ? car.pricePerDay : '-') %></td>
-          <td><%= car.status || 'available' %></td>
-          <td>
-            <a href="/cars/<%= id %>">View</a> |
-            <a href="/cars/<%= id %>/edit">Edit</a>
-          </td>
-        </tr>
-      <% }); %>
-    </tbody>
-  </table>
+<span class="stat-icon orange">
+<svg class="icon">
+<use href="#i-car"/>
+</svg>
+</span>
+</article>
+<article class="stat-box panel">
+<div>
+<p>السيارات المتاحة</p>
+<h2>
+<%= stats.availableCars %>
+<span>سيارات</span>
+</h2>
+</div>
+<span class="stat-icon green">
+<svg class="icon">
+<use href="#i-check"/>
+</svg>
+</span>
+</article>
+<article class="stat-box panel">
+<div>
+<p>الحجوزات النشطة</p>
+<h2>
+<%= stats.activeRentals %>
+<span>حجوزات</span>
+</h2>
+</div>
+<span class="stat-icon yellow">
+<svg class="icon">
+<use href="#i-calendar"/>
+</svg>
+</span>
+</article>
+</div>
+<% if (panel === 'overview' || panel === 'cars') { %>
+<section class="panel management-panel" id="cars-table">
+<div class="management-heading">
+<h2><%= panel === 'cars' ? 'إدارة السيارات' : 'قائمة السيارات' %></h2>
+<div class="table-toolbar">
+<% if (panel === 'cars') { %>
+<a class="button button-primary" href="/cars/new">
+<svg class="icon">
+<use href="#i-plus"/>
+</svg>إضافة سيارة جديدة</a>
 <% } else { %>
-  <p>No cars found.</p>
+<a class="button button-primary" href="/admin/cars"><svg class="icon"><use href="#i-car"/></svg>إدارة السيارات</a>
 <% } %>
-
+<label class="search-label">
+<span class="sr-only">البحث في السيارات</span>
+<input type="search" placeholder="ابحث عن سيارة..." data-table-search="cars-list">
+<svg class="icon">
+<use href="#i-search"/>
+</svg>
+</label>
+</div>
+</div>
+<div class="table-scroll">
+<table id="cars-list">
+<thead>
+<tr>
+<th>السيارة</th>
+<th>الفئة</th>
+<th>السعر اليومي</th>
+<th>الحالة</th>
+<% if (panel === 'cars') { %><th>الإجراءات</th><% } %>
+</tr>
+</thead>
+<tbody>
+<% for (let i = 0; i < cars.length; i++) { const car = cars[i]; %>
+<tr>
+<td>
+<a href="/cars/<%= car.id %>">
+<%= carTitle(car) %>
+</a>
+</td>
+<td>
+<%= categories[car.category] %>
+</td>
+<td>
+<%= money(car.pricePerDay) %> ريال</td>
+<td>
+<span class="badge <%= car.available ? 'available' : 'rented' %>">
+<%= car.available ? 'متاحة' : 'غير متاحة' %>
+</span>
+</td>
+<% if (panel === 'cars') { %>
+<td>
+<div class="row-actions">
+<a class="icon-button" href="/cars/<%= car.id %>/edit" aria-label="تعديل <%= carTitle(car) %>">
+<svg class="icon">
+<use href="#i-edit"/>
+</svg>
+</a>
+<form action="/cars/<%= car.id %>/delete" method="post" data-confirm="هل تريد حذف هذه السيارة؟">
+<button class="icon-button danger" type="submit" aria-label="حذف <%= carTitle(car) %>">
+<svg class="icon">
+<use href="#i-trash"/>
+</svg>
+</button>
+</form>
+</div>
+</td>
+<% } %>
+</tr>
+<% } %>
+</tbody>
+</table>
+</div>
+<p class="table-no-results" hidden>لا توجد سيارة مطابقة للبحث.</p>
+</section>
+<% } else if (panel === 'rentals') { %>
+<section class="panel management-panel">
+<div class="management-heading">
+<h2>سجل الحجوزات</h2>
+<p class="muted">جميع حجوزات العملاء وحالاتها</p>
+</div>
+<%- include('../partials/rentalTable', { rentals, showUser: true }) %>
+</section>
+<% } else { %>
+<section class="panel reports-panel">
+<h2>إحصائيات التقارير</h2>
+<div class="report-grid">
+<div>
+<span>قيمة الحجوزات غير الملغاة</span>
+<strong class="accent">
+<%= money(stats.revenue) %> ريال</strong>
+</div>
+<div>
+<span>إجمالي الحجوزات</span>
+<strong>
+<%= rentals.length %>
+</strong>
+</div>
+<div>
+<span>الحجوزات المكتملة</span>
+<strong>
+<%= stats.completedRentals %>
+</strong>
+</div>
+<div>
+<span>الحجوزات الملغاة</span>
+<strong>
+<%= stats.cancelledRentals %>
+</strong>
+</div>
+</div>
+<p class="muted">القيم محسوبة من سجلات قاعدة البيانات. الحجوزات الملغاة مستبعدة من الإجمالي المالي.</p>
+</section>
+<% } %>
+</section>
+</div>
 <%- include('../partials/footer') %>

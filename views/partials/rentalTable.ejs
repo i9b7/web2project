@@ -1,0 +1,66 @@
+<% if (rentals.length) { %>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>السيارة</th>
+<% if (showUser) { %>
+<th>العميل</th>
+<% } %>
+<th>تاريخ الاستلام</th>
+<th>تاريخ الإرجاع</th>
+<th>الإجمالي</th>
+<th>الحالة</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody>
+<% for (let i = 0; i < rentals.length; i++) { const rental = rentals[i]; %>
+<tr>
+<td>
+<% if (rental.Car) { %>
+<a href="/cars/<%= rental.carId %>">
+<%= carTitle(rental.Car) %>
+</a>
+<% } else { %>سيارة رقم <%= rental.carId %>
+<% } %>
+</td>
+<% if (showUser) { %>
+<td>
+<%= rental.User ? rental.User.username : '—' %>
+</td>
+<% } %>
+<td>
+<%= dateLabel(rental.startDate) %>
+</td>
+<td>
+<%= dateLabel(rental.endDate) %>
+</td>
+<td>
+<%= money(rental.totalPrice) %> ريال</td>
+<td>
+<span class="badge <%= rental.status === 'active' ? 'available' : rental.status === 'cancelled' ? 'cancelled' : 'completed' %>">
+<%= rental.status === 'active' ? 'نشط' : rental.status === 'cancelled' ? 'ملغي' : 'مكتمل' %>
+</span>
+</td>
+<td>
+<% if (rental.status === 'active') { %>
+<form action="/rentals/<%= rental.id %>/cancel" method="post" data-confirm="هل تريد إلغاء هذا الحجز؟">
+<button class="button button-danger button-small" type="submit">إلغاء الحجز</button>
+</form>
+<% } else { %>—<% } %>
+</td>
+</tr>
+<% } %>
+</tbody>
+</table>
+</div>
+<% } else { %>
+<div class="empty-state">
+<svg class="icon">
+<use href="#i-calendar"/>
+</svg>
+<h2>لا توجد حجوزات بعد</h2>
+<a class="button button-primary" href="/cars">تصفح السيارات</a>
+</div>
+<% } %>
