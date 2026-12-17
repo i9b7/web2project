@@ -107,20 +107,20 @@ README.md
 | ES Modules، import/export، arrow functions | `package.json:5`؛ `app.js:1`؛ `controllers/carController.js:14` |
 | Class لها constructor وgetter/setter ومستخدمة فعليًا | `utils/Validator.js:2`؛ `utils/Validator.js:6`؛ `utils/Validator.js:10`؛ `controllers/authController.js:27` |
 | npm start وnpm run dev مع nodemon | `package.json:7`؛ `app.js:60` |
-| 12+ route، GET/POST، واثنان على الأقل مع parameters | `routes/carRoutes.js:5`؛ `routes/rentalRoutes.js:8`؛ `routes/apiRoutes.js:12`؛ الجدول أدناه يحتوي 28 route |
+| 12+ route، GET/POST، واثنان على الأقل مع parameters | `routes/carRoutes.js:7`؛ `routes/rentalRoutes.js:8`؛ `routes/apiRoutes.js:12`؛ الجدول أدناه يحتوي 28 route |
 | فصل models/views/controllers/routes دون DB في routes | `routes/carRoutes.js:2`؛ `controllers/carController.js:9`؛ `models/Car.js:4` |
-| req.params وreq.body وreq.query | `controllers/carController.js:45`؛ `controllers/carController.js:77`؛ `controllers/carController.js:15` |
-| res.render وres.redirect وres.status | `controllers/carController.js:39`؛ `controllers/carController.js:79`؛ `controllers/carController.js:46` |
+| req.params وreq.body وreq.query | `controllers/carController.js:45`؛ `controllers/carController.js:78`؛ `controllers/carController.js:15` |
+| res.render وres.redirect وres.status | `controllers/carController.js:39`؛ `controllers/carController.js:80`؛ `controllers/carController.js:46` |
 | API JSON وresponse header باستخدام res.set | `controllers/apiController.js:7`؛ `controllers/apiController.js:6` |
-| 6+ صفحات EJS، إخراج قيم، loops وconditions وpartials | `views/partials/carCards.ejs:1`؛ `views/partials/carCards.ejs:3`؛ `views/partials/header.ejs:100`؛ مجلد views يحوي 10 قوالب صفحات إضافة إلى القوالب المشتركة |
+| 6+ صفحات EJS، إخراج قيم، loops وconditions وpartials | `views/partials/carCards.ejs:1`؛ `views/partials/carCards.ejs:3`؛ `views/partials/header.ejs:103`؛ مجلد views يحوي 10 قوالب صفحات إضافة إلى القوالب المشتركة |
 | Built-in middleware: json وurlencoded | `app.js:21`؛ `app.js:22` |
 | Application-level logger: method/path/time وnext | `middleware/logger.js:2`؛ `middleware/logger.js:3` |
-| Router-level: checkLogin وcheckAdmin | `middleware/auth.js:1`؛ `middleware/auth.js:5`؛ `routes/carRoutes.js:6` |
+| Router-level: checkLogin وcheckAdmin | `middleware/auth.js:1`؛ `middleware/auth.js:5`؛ `routes/carRoutes.js:8` |
 | Third-party: cookie-parser وexpress-session | `app.js:23`؛ `app.js:25` |
 | Error middleware بأربعة arguments وصفحة أخطاء و404 | `middleware/errorHandler.js:1`؛ `middleware/errorHandler.js:4`؛ `views/error.ejs:4` |
 | SQLite وSequelize وثلاثة models منها User | `config/database.js:5`؛ `models/User.js:36`؛ `models/Car.js:4`؛ `models/Rental.js:34` |
 | belongsTo مع foreignKey | `models/index.js:6`؛ `models/index.js:7` |
-| CRUD: create/findAll/findOne/update/destroy مع where | `controllers/carController.js:79`؛ `controllers/carController.js:9`؛ `controllers/carController.js:45`؛ `controllers/carController.js:92`؛ `controllers/carController.js:100` |
+| CRUD: create/findAll/findOne/update/destroy مع where | `controllers/carController.js:80`؛ `controllers/carController.js:9`؛ `controllers/carController.js:45`؛ `controllers/carController.js:93`؛ `controllers/carController.js:101` |
 | معالجة أخطاء DB | `controllers/carController.js:11`؛ `app.js:72` |
 | Seed data: عشرة سجلات على الأقل | `seed.js:5`؛ `utils/seedData.js:13` |
 | Register/login، جلسة بقيم المستخدم والدور، logout/destroy | `controllers/authController.js:24`؛ `controllers/authController.js:40`؛ `controllers/authController.js:14`؛ `controllers/authController.js:49` |
